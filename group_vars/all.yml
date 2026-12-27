@@ -2,60 +2,77 @@
 desktop: kde
 
 packages:
+  # Browsers
+  - firefox-developer-edition
+
+  # Terminals & Shell
+  - kitty
+  - ghostty
+  - zsh
+  - zoxide
+  - bat
+  - tealdeer
+  - fastfetch
+  - chezmoi
+
+  # Devtools
+  - neovim
+  - lazygit
+  - jq
+  - yq
+  - docker
+  - podman
+
+  # Utilities
+  - yazi
+  - ncdu
+  - syncthing
+  - restic
+  - rclone
+  - qbittorrent
+  - htop
+  - powertop
+  - nmap
+  - tailscale
+  - rbw
+  - age
+  - rate-mirrors
+
+  # Office, Reading & Notes
   - libreoffice-still
   - pdfarranger
   - foliate
-  - htop
-  - qbittorrent
-  - zsh
-  - firefox-developer-edition
-  - chezmoi
-  - kitty
-  - ghostty
-  - docker
-  - neovim
-  - helix
-  - restic
-  - rclone
+  - img2pdf
+  - obsidian
+
+  # Media & Images
   - obs-studio
-  - lf
-  - bat
-  - lazygit
-  - scrcpy
   - reaper
-  - yabridge
-  - yabridgectl
-  - syncthing
-  - zoxide
-  - powertop
-  - rbw
-  - age
-  - tealdeer
-  - nmap
-  - android-tools
-  - jq
-  - yq
   - libheif # for heic
   - kimageformats
-  - ncdu
-  - img2pdf
-  - tailscale
+
+  # Android
+  - android-tools
+  - scrcpy
 
 aur_packages:
-  - vscodium-bin
-  - konsave
-  - timg
-  - obsidian
-  - bruno-bin
-  - lazydocker-bin
+  # Browsers
   - microsoft-edge-dev-bin
   - brave-bin
-  - rate-mirrors
-  - fastfetch
-  - freefilesync-bin
+  - helium-browser-bin
+
+  # Devtools
+  - vscodium-bin
+  - bruno-bin
+  - lazydocker-bin
   - doggo-bin
-  - legcord-bin
+  
+  # Others
+  - timg
   - v4l2loopback-dkms-git # for webcam
+  - freefilesync-bin
+  - legcord-bin
+
 
 konsave:
   name: profile2025-06-11
