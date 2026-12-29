@@ -1,13 +1,10 @@
 ---
-desktop: kde
-
-packages:
+pacman_packages:
   # Browsers
   - firefox-developer-edition
 
   # Terminals & Shell
   - kitty
-  - ghostty
   - zsh
   - zoxide
   - bat
@@ -18,10 +15,13 @@ packages:
   # Devtools
   - neovim
   - lazygit
+  - lazydocker
   - jq
   - yq
   - docker
   - podman
+  - nix
+  - zed
 
   # Utilities
   - yazi
@@ -37,6 +37,10 @@ packages:
   - rbw
   - age
   - rate-mirrors
+  - atuin
+  - openbsd-netcat
+  - wakeonlan
+  - fsearch
 
   # Office, Reading & Notes
   - libreoffice-still
@@ -50,10 +54,15 @@ packages:
   - reaper
   - libheif # for heic
   - kimageformats
+  - v4l2loopback-dkms # for webcam
 
   # Android
   - android-tools
   - scrcpy
+
+  # Fonts
+  - ttf-ibm-plex
+  - otf-commit-mono-nerd
 
 aur_packages:
   # Browsers
@@ -64,15 +73,9 @@ aur_packages:
   # Devtools
   - vscodium-bin
   - bruno-bin
-  - lazydocker-bin
-  - doggo-bin
-  
+  - devbox-bin
+
   # Others
   - timg
-  - v4l2loopback-dkms-git # for webcam
   - freefilesync-bin
-  - legcord-bin
-
-
-konsave:
-  name: profile2025-06-11
+  - legcord
