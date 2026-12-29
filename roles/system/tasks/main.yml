@@ -18,5 +18,5 @@
 - name: Set up dotfiles
   ansible.builtin.import_tasks: dotfiles.yml
 
-# - name: Clone repositories
-#   ansible.builtin.import_tasks: repos.yml
+- name: Clone repositories
+  ansible.builtin.import_tasks: repos.yml
