@@ -1,0 +1,14 @@
+---
+- name: Handle {{ software_pkg }}
+  block:
+    - name: Install from AUR - {{ software_pkg }}
+      kewlfft.aur.aur:
+        name: "{{ software_pkg }}"
+        state: present
+        use: auto
+      become: true
+      become_user: aur_builder
+  rescue:
+    - name: Record failure of {{ software_pkg }}
+      ansible.builtin.set_fact:
+        software_failed: "{{ software_failed | default([]) + [software_pkg] }}"

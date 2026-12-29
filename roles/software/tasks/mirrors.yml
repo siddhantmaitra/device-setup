@@ -1,0 +1,34 @@
+---
+- name: Ensure rate-mirrors is installed
+  community.general.pacman:
+    name: rate-mirrors
+    state: present
+  become: true
+
+- name: Rank Arch mirrors
+  ansible.builtin.command: >-
+    rate-mirrors --disable-comments-in-file --protocol=https
+    arch --max-delay=7200
+  register: software_arch_mirrors
+  changed_when: false
+
+- name: Save Arch mirrorlist
+  ansible.builtin.copy:
+    content: "{{ software_arch_mirrors.stdout }}\n"
+    dest: /etc/pacman.d/mirrorlist
+    mode: "0644"
+  become: true
+  when: software_arch_mirrors.stdout is search('^Server\s*=', multiline=true)
+
+- name: Rank EndeavourOS mirrors
+  ansible.builtin.command: eos-rankmirrors --sort rate --no-save
+  register: software_eos_mirrors
+  changed_when: false
+
+- name: Save EndeavourOS mirrorlist
+  ansible.builtin.copy:
+    content: "{{ software_eos_mirrors.stdout }}\n"
+    dest: /etc/pacman.d/endeavouros-mirrorlist
+    mode: "0644"
+  become: true
+  when: software_eos_mirrors.stdout is search('^Server\s*=', multiline=true)

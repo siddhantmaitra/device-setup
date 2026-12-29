@@ -1,0 +1,12 @@
+---
+- name: Handle {{ software_pkg }}
+  block:
+    - name: Install {{ software_pkg }}
+      community.general.pacman:
+        name: "{{ software_pkg }}"
+        state: present
+      become: true
+  rescue:
+    - name: Record failure of {{ software_pkg }}
+      ansible.builtin.set_fact:
+        software_failed: "{{ software_failed | default([]) + [software_pkg] }}"
