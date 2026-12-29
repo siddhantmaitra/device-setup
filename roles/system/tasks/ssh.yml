@@ -1,0 +1,33 @@
+---
+- name: Create .ssh directory
+  ansible.builtin.file:
+    path: "{{ ansible_facts['env']['HOME'] }}/.ssh"
+    state: directory
+    mode: "0700"
+
+- name: Generate SSH key
+  ansible.builtin.command: >-
+    ssh-keygen -t ed25519 -N ""
+    -f {{ ansible_facts['env']['HOME'] }}/.ssh/{{ github_ssh_key_name }}
+  args:
+    creates: "{{ ansible_facts['env']['HOME'] }}/.ssh/{{ github_ssh_key_name }}"
+
+- name: Upload public key to GitHub
+  community.general.github_key:
+    name: "{{ github_ssh_key_name }}"
+    pubkey: >-
+      {{ lookup('file', ansible_facts['env']['HOME'] + '/.ssh/'
+      + github_ssh_key_name + '.pub') }}
+    token: "{{ (system_bws.stdout | from_json).value }}"
+  no_log: true
+
+- name: Get GitHub host keys
+  ansible.builtin.uri:
+    url: https://api.github.com/meta
+  register: system_github_meta
+
+- name: Trust GitHub host keys
+  ansible.builtin.known_hosts:
+    name: github.com
+    key: "github.com {{ item }}"
+  loop: "{{ system_github_meta.json.ssh_keys }}"

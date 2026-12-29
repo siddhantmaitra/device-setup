@@ -1,0 +1,22 @@
+---
+- name: Load vaulted secrets
+  ansible.builtin.include_vars:
+    file: "{{ playbook_dir }}/vars/secrets.yml"
+  no_log: true
+
+- name: Read GitHub PAT from Bitwarden
+  ansible.builtin.command: bws secret get {{ github_pat_secret_id }} --output json
+  environment:
+    BWS_ACCESS_TOKEN: "{{ vault_bws_access_token }}"
+  register: system_bws
+  changed_when: false
+  no_log: true
+
+- name: Set up SSH
+  ansible.builtin.import_tasks: ssh.yml
+
+- name: Set up dotfiles
+  ansible.builtin.import_tasks: dotfiles.yml
+
+# - name: Clone repositories
+#   ansible.builtin.import_tasks: repos.yml

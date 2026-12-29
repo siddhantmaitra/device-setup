@@ -1,0 +1,35 @@
+---
+- name: List my repositories
+  ansible.builtin.uri:
+    url: "https://api.github.com/user/repos?affiliation=owner&per_page=100&page={{ item }}"
+    headers:
+      Accept: application/vnd.github+json
+      Authorization: "Bearer {{ (system_bws.stdout | from_json).value }}"
+      X-GitHub-Api-Version: "2026-03-10"
+  loop: "{{ range(1, 6) | list }}"
+  register: system_repo_pages
+  no_log: true
+
+- name: Check the repositories belong to the username entered
+  ansible.builtin.assert:
+    that: item.owner.login | lower == github_username | lower
+    quiet: true
+  loop: "{{ system_repo_pages.results | map(attribute='json') | flatten }}"
+  loop_control:
+    label: "{{ item.name }}"
+
+- name: Clone active repositories
+  ansible.builtin.git:
+    repo: "{{ item.ssh_url }}"
+    dest: >-
+      {{ ansible_facts['env']['HOME'] }}/dev01/{{
+      'sandbox' if 'experiment' in item.topics
+      else 'practice' if 'practice' in item.topics
+      else 'projects' }}/{{ item.name }}
+    version: "{{ item.default_branch }}"
+    update: false
+  loop: >-
+    {{ system_repo_pages.results | map(attribute='json') | flatten
+    | rejectattr('archived') }}
+  loop_control:
+    label: "{{ item.name }}"
