@@ -1,0 +1,23 @@
+---
+- name: Link the webcam script and user unit
+  ansible.builtin.file:
+    src: "{{ scripts_repo_dir }}/android-webcam/{{ item.file }}"
+    dest: "{{ ansible_facts['env']['HOME'] }}/{{ item.dir }}/{{ item.file }}"
+    state: link
+  loop:
+    - { file: phcam, dir: .local/bin }
+    - { file: android-cam.service, dir: .config/systemd/user }
+
+- name: Reload user units
+  ansible.builtin.systemd_service:
+    scope: user
+    daemon_reload: true
+
+- name: Install udev rule
+  ansible.builtin.copy:
+    src: "{{ scripts_repo_dir }}/android-webcam/83-phone-webcam.rules"
+    dest: /etc/udev/rules.d/83-phone-webcam.rules
+    remote_src: true
+    mode: "0644"
+  become: true
+  notify: Reload udev

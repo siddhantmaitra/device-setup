@@ -1,0 +1,10 @@
+---
+- name: Link miscellaneous scripts
+  ansible.builtin.file:
+    src: "{{ scripts_repo_dir }}/{{ item }}"
+    dest: "{{ ansible_facts['env']['HOME'] }}/.local/bin/{{ item | basename }}"
+    state: link
+  loop:
+    - working/pct
+    - working/os-age.sh
+    - working/remove_aur_builder.sh

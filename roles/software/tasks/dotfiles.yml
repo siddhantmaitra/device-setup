@@ -1,0 +1,16 @@
+---
+- name: Initialise dotfiles
+  ansible.builtin.command: >-
+    chezmoi init --apply {{ github_username }}
+  args:
+    creates: "{{ ansible_facts['env']['HOME'] }}/.local/share/chezmoi/.git"
+
+- name: Check for unapplied dotfiles
+  ansible.builtin.command: chezmoi status
+  register: software_chezmoi_status
+  changed_when: false
+
+- name: Apply dotfiles
+  ansible.builtin.command: chezmoi apply
+  when: software_chezmoi_status.stdout | length > 0
+  changed_when: true

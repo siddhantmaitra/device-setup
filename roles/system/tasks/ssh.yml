@@ -5,7 +5,7 @@
     state: directory
     mode: "0700"
 
-- name: Generate SSH key
+- name: Generate SSH key for GitHub
   ansible.builtin.command: >-
     ssh-keygen -t ed25519 -N ""
     -f {{ ansible_facts['env']['HOME'] }}/.ssh/{{ github_ssh_key_name }}

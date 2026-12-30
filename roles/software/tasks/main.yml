@@ -1,15 +1,15 @@
 ---
 - name: Rank mirrors
-  ansible.builtin.import_tasks: mirrors.yml
+  ansible.builtin.import_tasks: packages/mirrors.yml
   tags: [mirrors, never]
 
-- name: Upgrade system (only with -e do_upgrade=true)
+- name: Upgrade system dependencies
   community.general.pacman:
     update_cache: true
     upgrade: true
   become: true
-  when: do_upgrade | default(false) | bool
-  tags: [upgrade]
+  # when: do_upgrade | default(false) | bool
+  tags: [upgrade, never]
 
 - name: Gather installed packages
   ansible.builtin.package_facts:
@@ -18,7 +18,7 @@
 
 - name: Install Arch repository packages
   ansible.builtin.include_tasks:
-    file: repo_package.yml
+    file: packages/repo_package.yml
     apply:
       tags: [repo]
   loop: "{{ pacman_packages | difference(ansible_facts.packages.keys() | list) }}"
@@ -32,12 +32,12 @@
     software_aur_to_install: "{{ aur_packages | difference(ansible_facts.packages.keys() | list) }}"
   block:
     - name: Set up aur_builder
-      ansible.builtin.import_tasks: aur.yml
+      ansible.builtin.import_tasks: packages/aur.yml
       when: software_aur_to_install | length > 0
 
     - name: Install AUR packages
       ansible.builtin.include_tasks:
-        file: aur_package.yml
+        file: packages/aur_package.yml
         apply:
           tags: [aur]
       loop: "{{ software_aur_to_install }}"
@@ -63,3 +63,9 @@
     msg:
       failed: "{{ software_failed | default([]) }}"
   tags: [always]
+
+- name: Apply dotfiles
+  ansible.builtin.import_tasks: dotfiles.yml
+
+- name: Configure custom scripts
+  ansible.builtin.import_tasks: custom_tools/main.yml

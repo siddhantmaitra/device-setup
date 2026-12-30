@@ -84,3 +84,5 @@ aur_packages:
 github_username: siddhantmaitra
 github_pat_secret_id: "ae18c4ac-c06e-4f92-97fc-b52f016c837e"
 github_ssh_key_name: onyx_gh
+
+scripts_repo_dir: "{{ ansible_facts['env']['HOME'] }}/dev/projects/scripts"
